@@ -53,24 +53,29 @@ export function DollhouseSection({ config, onChangeConfig }: DollhouseSectionPro
   const [showFrontWalls, setShowFrontWalls] = useState(false);
   const [furnished, setFurnished] = useState(true);
   const [resetSignal, setResetSignal] = useState(0);
-  const [showCustomizer, setShowCustomizer] = useState(true);
+  const [showCustomizer, setShowCustomizer] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
 
   // Virtual Tour state
   const [tourIndex, setTourIndex] = useState(0);
   const [tourPaused, setTourPaused] = useState(false);
 
   useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
+    const mobile = window.innerWidth < 768;
+    setIsMobile(mobile);
     const el = sectionRef.current;
     if (!el) return;
     const obs = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (mobile) {
+          setInView(entry.isIntersecting);
+        } else if (entry.isIntersecting) {
           setInView(true);
           obs.disconnect();
         }
       },
-      { rootMargin: '300px' }
+      { rootMargin: '320px' }
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -162,14 +167,14 @@ export function DollhouseSection({ config, onChangeConfig }: DollhouseSectionPro
           </div>
         </div>
 
-        {/* Room Chips */}
-        <div className="mt-8 flex flex-wrap items-center gap-1.5 border-t border-[#25231F]/12 pt-4">
+        {/* Room Chips (Horizontally scrollable on mobile) */}
+        <div className="mt-8 flex flex-nowrap items-center gap-1.5 overflow-x-auto border-t border-[#25231F]/12 pt-4 pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {DOLLHOUSE_ROOMS.map((r) => (
             <button
               key={r.id}
               type="button"
               onClick={() => handleSelectRoom(r.id)}
-              className={`px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap px-3 py-2 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors cursor-pointer ${
                 selectedRoom === r.id
                   ? 'bg-[#25231F] text-[#F5F0E6]'
                   : 'border border-[#25231F]/15 text-[#25231F]/80 hover:border-[#A47B49]'
@@ -181,8 +186,8 @@ export function DollhouseSection({ config, onChangeConfig }: DollhouseSectionPro
         </div>
 
         {/* Architectural View & Layer Controls */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#25231F]/12 pb-4">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="mt-3 flex flex-nowrap items-center justify-between gap-2 overflow-x-auto border-b border-[#25231F]/12 pb-4 sm:flex-wrap sm:overflow-visible">
+          <div className="flex shrink-0 items-center gap-1.5">
             {(
               [
                 { mode: 'isometric', label: 'Perspective' },
@@ -211,7 +216,7 @@ export function DollhouseSection({ config, onChangeConfig }: DollhouseSectionPro
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
               onClick={() => setShowRoof((v) => !v)}
@@ -273,17 +278,17 @@ export function DollhouseSection({ config, onChangeConfig }: DollhouseSectionPro
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div
             ref={viewportRef}
-            className={`relative h-[520px] overflow-hidden border border-[#25231F]/15 bg-[#EDE5D7] sm:h-[640px] ${
+            className={`relative h-[380px] overflow-hidden border border-[#25231F]/15 bg-[#EDE5D7] sm:h-[520px] lg:h-[640px] ${
               showCustomizer || activeRoomMeta ? 'lg:col-span-8' : 'lg:col-span-12'
             }`}
           >
             {inView && webglSupported ? (
               <Canvas
                 shadows={!isMobile}
-                dpr={isMobile ? [1, 1.35] : [1, 2]}
-                camera={{ position: [10.5, 8.8, 10.8], fov: 42 }}
+                dpr={isMobile ? [1, 1.25] : [1, 2]}
+                camera={{ position: [10.5, 8.8, 10.8], fov: isMobile ? 50 : 42 }}
                 gl={{
-                  antialias: true,
+                  antialias: !isMobile,
                   toneMapping: THREE.ACESFilmicToneMapping,
                   toneMappingExposure: 1.04,
                 }}

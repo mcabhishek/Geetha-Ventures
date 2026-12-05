@@ -26,7 +26,7 @@ export function StudioLighting({ isMobile = false }: StudioLightingProps) {
       <pointLight position={[2.5, 3.2, 1.5]} intensity={0.7} distance={10} color="#FFE4BD" />
       <pointLight position={[-2.2, 2.2, -1.8]} intensity={0.45} distance={8} color="#FFEBD1" />
 
-      <Environment resolution={isMobile ? 128 : 256}>
+      <Environment resolution={isMobile ? 64 : 256}>
         <group rotation={[-Math.PI / 3, 0, 1]}>
           <Lightformer
             form="rect"

@@ -34,16 +34,16 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative h-screen min-h-[700px] w-full overflow-hidden bg-[#EDE5D7]">
+    <section className="relative h-[92svh] min-h-[600px] w-full overflow-hidden bg-[#EDE5D7] sm:h-screen sm:min-h-[700px]">
       {/* Full-Screen 3D Architectural Environment */}
       <div className="absolute inset-0 z-0">
         {webglSupported ? (
           <Canvas
             shadows={!isMobile}
-            dpr={isMobile ? [1, 1.35] : [1, 2]}
-            camera={{ position: [1.35, 1.68, 4.65], fov: isMobile ? 54 : 44 }}
+            dpr={isMobile ? [1, 1.25] : [1, 2]}
+            camera={{ position: [1.35, 1.68, 4.65], fov: isMobile ? 56 : 44 }}
             gl={{
-              antialias: true,
+              antialias: !isMobile,
               powerPreference: 'high-performance',
               toneMapping: THREE.ACESFilmicToneMapping,
               toneMappingExposure: 1.05,
@@ -129,11 +129,11 @@ export function HeroSection() {
       <AnimatePresence>
         {selectedHotspot && (
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 24 }}
-            transition={{ duration: 0.3 }}
-            className="absolute right-6 top-24 z-30 w-80 border border-[#25231F]/15 bg-[#F5F0E6]/95 p-6 shadow-2xl backdrop-blur-md lg:right-10"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 16 }}
+            transition={{ duration: 0.25 }}
+            className="absolute bottom-4 left-4 right-4 z-30 border border-[#25231F]/15 bg-[#F5F0E6]/95 p-5 shadow-2xl backdrop-blur-md sm:bottom-auto sm:left-auto sm:right-6 sm:top-24 sm:w-80 sm:p-6 lg:right-10"
           >
             <div className="flex items-start justify-between gap-4">
               <div>

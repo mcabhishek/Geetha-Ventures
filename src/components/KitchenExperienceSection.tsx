@@ -21,12 +21,15 @@ export function KitchenExperienceSection({ onPlanKitchen }: KitchenExperienceSec
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
+    const mobile = window.innerWidth < 768;
+    setIsMobile(mobile);
     const el = sectionRef.current;
     if (!el) return;
     const obs = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (mobile) {
+          setInView(entry.isIntersecting);
+        } else if (entry.isIntersecting) {
           setInView(true);
           obs.disconnect();
         }
@@ -138,12 +141,13 @@ export function KitchenExperienceSection({ onPlanKitchen }: KitchenExperienceSec
           </div>
 
           {/* Right 3D Kitchen Viewport */}
-          <div className="relative h-[460px] overflow-hidden border border-[#181715]/12 bg-[#EAE3D6] sm:h-[540px] lg:col-span-7">
+          <div className="relative h-[360px] overflow-hidden border border-[#181715]/12 bg-[#EAE3D6] sm:h-[480px] lg:col-span-7 lg:h-[540px]">
             {inView && webglSupported ? (
               <Canvas
                 shadows={!isMobile}
                 dpr={isMobile ? [1, 1.25] : [1, 1.65]}
-                camera={{ position: [3.2, 2.05, 4.35], fov: 44 }}
+                camera={{ position: [3.2, 2.05, 4.35], fov: isMobile ? 52 : 44 }}
+                gl={{ antialias: !isMobile }}
               >
                 <Suspense fallback={null}>
                   <KitchenStudioScene
