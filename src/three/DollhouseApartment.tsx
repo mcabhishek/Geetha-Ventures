@@ -4,6 +4,13 @@ import { OrbitControls, RoundedBox, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { StudioLighting } from './StudioLighting';
 import { createFabricPBR, createStonePBR, createWoodPBR } from './materials';
+import {
+  BronzeFloorLamp,
+  CurvedFaucet,
+  FramedArt,
+  IndoorPlant,
+  PleatedCurtain,
+} from './LuxuryProps';
 import type { DollhouseConfig, DollhouseRoomId } from '../types';
 
 export interface DollhouseRoomMeta {
@@ -516,21 +523,53 @@ export function DollhouseApartment({
           <RoundedBox args={[3.5, 0.02, 2.6]} radius={0.01} position={[0.1, 0.015, 1.3]} receiveShadow>
             <meshStandardMaterial map={bouclePBR.map} bumpMap={bouclePBR.bumpMap} color="#E6DFD2" roughness={0.95} />
           </RoundedBox>
-          {/* TV Console */}
+          {/* TV Console with Fluted Ribs & Warm LED Halo */}
           <group name="tv_console" position={[0.1, 1.25, -0.58]}>
             <RoundedBox args={[3.2, 2.2, 0.08]} radius={0.015} castShadow>
               <meshStandardMaterial map={walnutPBR.map} bumpMap={walnutPBR.bumpMap} bumpScale={0.02} roughness={0.5} />
             </RoundedBox>
-            <RoundedBox args={[1.4, 1.65, 0.05]} radius={0.01} position={[0, 0.08, 0.04]} castShadow>
+            {/* Vertical Fluted Walnut Ribs */}
+            {Array.from({ length: 12 }, (_, i) => (
+              <group key={i}>
+                <mesh position={[-1.5 + i * 0.065, 0, 0.048]} castShadow>
+                  <boxGeometry args={[0.028, 2.16, 0.028]} />
+                  <meshStandardMaterial map={walnutPBR.map} roughness={0.48} />
+                </mesh>
+                <mesh position={[0.8 + i * 0.065, 0, 0.048]} castShadow>
+                  <boxGeometry args={[0.028, 2.16, 0.028]} />
+                  <meshStandardMaterial map={walnutPBR.map} roughness={0.48} />
+                </mesh>
+              </group>
+            ))}
+            {/* Warm LED Backlight Halo */}
+            <mesh position={[0, 0.08, 0.032]}>
+              <boxGeometry args={[1.46, 1.7, 0.01]} />
+              <meshStandardMaterial color="#FFE5B8" emissive="#FFD085" emissiveIntensity={1.35} />
+            </mesh>
+            <RoundedBox args={[1.4, 1.65, 0.05]} radius={0.01} position={[0, 0.08, 0.045]} castShadow>
               <meshStandardMaterial map={counterPBR.map} roughness={0.32} />
             </RoundedBox>
-            <RoundedBox args={[1.18, 0.68, 0.03]} radius={0.008} position={[0, 0.1, 0.08]} castShadow>
+            <RoundedBox args={[1.18, 0.68, 0.03]} radius={0.008} position={[0, 0.1, 0.085]} castShadow>
               <meshStandardMaterial color="#181715" roughness={0.2} metalness={0.45} />
             </RoundedBox>
             <RoundedBox args={[3.1, 0.28, 0.42]} radius={0.02} position={[0, -0.82, 0.22]} castShadow>
               <meshStandardMaterial map={walnutPBR.map} roughness={0.48} />
             </RoundedBox>
+            {/* Bronze Credenza Handles */}
+            <mesh position={[-0.75, -0.78, 0.435]}>
+              <boxGeometry args={[0.35, 0.015, 0.015]} />
+              <meshStandardMaterial color="#A47B49" metalness={0.85} roughness={0.25} />
+            </mesh>
+            <mesh position={[0.75, -0.78, 0.435]}>
+              <boxGeometry args={[0.35, 0.015, 0.015]} />
+              <meshStandardMaterial color="#A47B49" metalness={0.85} roughness={0.25} />
+            </mesh>
           </group>
+          {/* Living Room Luxury Styling: Floor Lamp, Indoor Plant, Sheer Drapery */}
+          <BronzeFloorLamp position={[1.75, 0, 2.15]} />
+          <IndoorPlant position={[-1.65, 0, -0.25]} scale={1.05} />
+          <PleatedCurtain position={[-1.7, 0, 3.25]} width={0.7} height={2.4} />
+          <PleatedCurtain position={[1.9, 0, 3.25]} width={0.7} height={2.4} />
           {/* Sofa Main */}
           <group name="sofa_main" position={[0.1, 0, 1.95]}>
             <RoundedBox args={[2.7, 0.12, 0.92]} radius={0.03} position={[0, 0.1, 0]} castShadow>
@@ -601,6 +640,7 @@ export function DollhouseApartment({
             <RoundedBox args={[2.4, 0.78, 0.44]} radius={0.02} position={[0, 0.4, -1.72]} castShadow>
               <meshStandardMaterial map={walnutPBR.map} roughness={0.48} />
             </RoundedBox>
+            <FramedArt position={[0, 1.45, -1.92]} width={1.05} height={1.15} />
           </group>
         </group>
 
@@ -631,6 +671,19 @@ export function DollhouseApartment({
             <RoundedBox name="kitchen_countertop" args={[2.26, 0.06, 0.94]} radius={0.015} position={[0.1, 0.89, 0.45]} castShadow>
               <meshStandardMaterial map={counterPBR.map} roughness={counterPBR.roughness} />
             </RoundedBox>
+            {/* Undermount Sink & Curved Bronze Faucet */}
+            <mesh position={[-0.45, 0.925, 0.45]}>
+              <boxGeometry args={[0.56, 0.015, 0.4]} />
+              <meshStandardMaterial color="#25231F" metalness={0.65} roughness={0.3} />
+            </mesh>
+            <CurvedFaucet position={[-0.45, 0.92, 0.28]} />
+            {/* Brushed Bronze Cabinet Handles */}
+            {[-0.2, 0.5, 1.2].map((hx, idx) => (
+              <mesh key={idx} position={[hx, 0.72, -1.08]}>
+                <boxGeometry args={[0.24, 0.014, 0.015]} />
+                <meshStandardMaterial color="#A47B49" metalness={0.85} roughness={0.25} />
+              </mesh>
+            ))}
             {[-0.45, 0.45].map((sx, i) => (
               <group key={i} position={[sx, 0, 1.1]}>
                 <mesh position={[0, 0.62, 0]} castShadow>
@@ -658,6 +711,22 @@ export function DollhouseApartment({
             <RoundedBox args={[2.1, 1.08, 0.1]} radius={0.04} position={[-0.35, 0.72, -1.04]} castShadow>
               <meshStandardMaterial map={bouclePBR.map} color="#EAE2D4" roughness={0.9} />
             </RoundedBox>
+            {/* Layered Euro & Sleeping Pillows */}
+            {[-0.78, 0.08].map((px, i) => (
+              <RoundedBox key={i} args={[0.62, 0.28, 0.14]} radius={0.04} position={[px, 0.56, -0.82]} rotation={[0.2, 0, 0]} castShadow>
+                <meshStandardMaterial color="#F7F3EB" roughness={0.9} />
+              </RoundedBox>
+            ))}
+            {/* Warm Vertical LED Wall-Wash Strips */}
+            <mesh position={[-1.45, 1.1, -1.05]}>
+              <boxGeometry args={[0.025, 1.8, 0.02]} />
+              <meshStandardMaterial color="#FFE7BD" emissive="#FFD591" emissiveIntensity={1.4} />
+            </mesh>
+            <mesh position={[0.75, 1.1, -1.05]}>
+              <boxGeometry args={[0.025, 1.8, 0.02]} />
+              <meshStandardMaterial color="#FFE7BD" emissive="#FFD591" emissiveIntensity={1.4} />
+            </mesh>
+            <IndoorPlant position={[-1.7, 0, 1.25]} scale={0.9} />
             <RoundedBox args={[1.84, 0.04, 0.72]} radius={0.02} position={[-0.35, 0.49, 0.55]} castShadow>
               <meshStandardMaterial color="#C2A16B" roughness={0.85} />
             </RoundedBox>
@@ -731,6 +800,16 @@ export function DollhouseApartment({
               <cylinderGeometry args={[0.18, 0.14, 0.1, 24]} />
               <meshStandardMaterial color="#FFFFFF" roughness={0.15} />
             </mesh>
+            <CurvedFaucet position={[-0.2, 0.86, -0.86]} />
+            {/* Backlit Halo Mirror */}
+            <mesh position={[-0.2, 1.48, -0.95]} rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.34, 0.34, 0.015, 32]} />
+              <meshStandardMaterial color="#FFE7BD" emissive="#FFD591" emissiveIntensity={1.1} />
+            </mesh>
+            <mesh position={[-0.2, 1.48, -0.935]} rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.31, 0.31, 0.02, 32]} />
+              <meshStandardMaterial color="#E8EEF2" metalness={0.88} roughness={0.08} />
+            </mesh>
             <mesh position={[0.55, 1.1, -0.1]}>
               <boxGeometry args={[0.03, 2.1, 1.35]} />
               <meshPhysicalMaterial color="#FFFFFF" transparent opacity={0.28} roughness={0.08} reflectivity={0.9} />
@@ -772,6 +851,8 @@ export function DollhouseApartment({
                 <meshStandardMaterial map={bouclePBR.map} color="#DED6C8" roughness={0.88} />
               </RoundedBox>
             ))}
+            <IndoorPlant position={[-1.95, 0.04, 0.1]} scale={0.85} />
+            <IndoorPlant position={[1.95, 0.04, 0.1]} scale={0.85} />
           </group>
         </group>
 

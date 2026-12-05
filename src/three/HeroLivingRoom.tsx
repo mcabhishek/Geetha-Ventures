@@ -5,6 +5,12 @@ import * as THREE from 'three';
 import { createFabricTexture, createTravertineTexture, createWoodTexture } from './materials';
 import { StudioLighting } from './StudioLighting';
 import { HotspotPin } from './HotspotPin';
+import {
+  BronzeFloorLamp,
+  FramedArt,
+  IndoorPlant,
+  PleatedCurtain,
+} from './LuxuryProps';
 import type { HotspotInfo } from '../types';
 
 export const HERO_HOTSPOTS: HotspotInfo[] = [
@@ -200,6 +206,12 @@ export function HeroLivingRoom({
             );
           })}
 
+          {/* Warm LED Halo Behind Travertine TV Panel */}
+          <mesh position={[0, 1.72, 0.042]}>
+            <boxGeometry args={[2.04, 2.44, 0.01]} />
+            <meshStandardMaterial color="#FFE7BE" emissive="#FFD28A" emissiveIntensity={1.45} />
+          </mesh>
+
           {/* Center Travertine Marble TV Panel */}
           <mesh position={[0, 1.72, 0.06]} castShadow receiveShadow>
             <boxGeometry args={[1.95, 2.35, 0.05]} />
@@ -366,6 +378,13 @@ export function HeroLivingRoom({
             </mesh>
           ))}
         </group>
+
+        {/* Luxury Architectural Styling: Pleated Sheer Drapery, Foliage, Floor Lamp & Framed Art */}
+        <PleatedCurtain position={[-3.38, 0, -2.55]} rotationY={Math.PI / 2} width={0.85} height={3.25} />
+        <PleatedCurtain position={[-3.38, 0, 2.75]} rotationY={Math.PI / 2} width={0.85} height={3.25} />
+        <IndoorPlant position={[-2.65, 0, -2.45]} scale={1.35} />
+        <BronzeFloorLamp position={[2.65, 0, 0.35]} />
+        <FramedArt position={[3.72, 1.85, -0.55]} rotationY={-Math.PI / 2} width={1.15} height={1.45} />
 
         {/* Interactive Hotspots */}
         {HERO_HOTSPOTS.map((hs) => (
