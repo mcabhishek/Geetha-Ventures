@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <rect width="1600" height="1000" fill="#F3EFE6"/>
+  <rect x="0" y="700" width="1600" height="300" fill="#D5C3AA"/>
+  <!-- Seamless Floor-to-Ceiling Modular Storage Wall -->
+  <rect x="120" y="80" width="1360" height="620" fill="#E6DFD2" stroke="#C8BFAE" stroke-width="2"/>
+  <!-- Vertical modular cabinet seams -->
+  <g stroke="#B8AE9C" stroke-width="2">
+    <line x1="340" y1="80" x2="340" y2="700"/>
+    <line x1="560" y1="80" x2="560" y2="700"/>
+    <line x1="1040" y1="80" x2="1040" y2="700"/>
+    <line x1="1260" y1="80" x2="1260" y2="700"/>
+  </g>
+  <!-- Integrated Oak Study & Media Niche -->
+  <rect x="560" y="210" width="480" height="320" fill="#B68F66"/>
+  <rect x="580" y="230" width="440" height="280" fill="#F6F2EA"/>
+  <!-- Floating oak desk -->
+  <rect x="560" y="510" width="480" height="24" fill="#8C6542"/>
+  <!-- Minimalist Bronze Handles -->
+  <rect x="322" y="340" width="6" height="80" rx="3" fill="#9C7A54"/>
+  <rect x="352" y="340" width="6" height="80" rx="3" fill="#9C7A54"/>
+  <rect x="1242" y="340" width="6" height="80" rx="3" fill="#9C7A54"/>
+  <rect x="1272" y="340" width="6" height="80" rx="3" fill="#9C7A54"/>
+  <!-- Compact Lounge Chair -->
+  <rect x="700" y="560" width="200" height="130" rx="18" fill="#4A453F"/>
+  <rect x="720" y="690" width="14" height="75" fill="#2A2622"/>
+  <rect x="866" y="690" width="14" height="75" fill="#2A2622"/>
+</svg>

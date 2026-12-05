@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <rect width="1600" height="1000" fill="#25221E"/>
+  <rect x="0" y="680" width="1600" height="320" fill="#3A3530"/>
+  <!-- Vertical Acoustic Walnut Slats -->
+  <rect x="100" y="80" width="1400" height="600" fill="#2F2A25"/>
+  <g fill="#5E402F">
+    <rect x="120" y="80" width="18" height="600"/><rect x="160" y="80" width="18" height="600"/><rect x="200" y="80" width="18" height="600"/><rect x="240" y="80" width="18" height="600"/><rect x="280" y="80" width="18" height="600"/><rect x="320" y="80" width="18" height="600"/><rect x="360" y="80" width="18" height="600"/><rect x="400" y="80" width="18" height="600"/><rect x="440" y="80" width="18" height="600"/><rect x="480" y="80" width="18" height="600"/><rect x="520" y="80" width="18" height="600"/><rect x="560" y="80" width="18" height="600"/><rect x="600" y="80" width="18" height="600"/><rect x="640" y="80" width="18" height="600"/><rect x="680" y="80" width="18" height="600"/><rect x="720" y="80" width="18" height="600"/><rect x="760" y="80" width="18" height="600"/><rect x="800" y="80" width="18" height="600"/><rect x="840" y="80" width="18" height="600"/><rect x="880" y="80" width="18" height="600"/><rect x="920" y="80" width="18" height="600"/><rect x="960" y="80" width="18" height="600"/><rect x="1000" y="80" width="18" height="600"/><rect x="1040" y="80" width="18" height="600"/><rect x="1080" y="80" width="18" height="600"/><rect x="1120" y="80" width="18" height="600"/><rect x="1160" y="80" width="18" height="600"/><rect x="1200" y="80" width="18" height="600"/><rect x="1240" y="80" width="18" height="600"/><rect x="1280" y="80" width="18" height="600"/><rect x="1320" y="80" width="18" height="600"/><rect x="1360" y="80" width="18" height="600"/><rect x="1400" y="80" width="18" height="600"/><rect x="1440" y="80" width="18" height="600"/>
+  </g>
+  <!-- Warm Indirect Lighting Strip -->
+  <rect x="100" y="80" width="1400" height="10" fill="#FFE0A3" opacity="0.85"/>
+  <!-- Monolithic Travertine Reception Desk -->
+  <rect x="360" y="510" width="880" height="210" fill="#E3DACB"/>
+  <rect x="360" y="510" width="880" height="18" fill="#F2ECE1"/>
+  <rect x="400" y="720" width="800" height="8" fill="#9C7A54"/>
+  <!-- Bronze Brand Emblem -->
+  <circle cx="800" cy="310" r="64" fill="none" stroke="#9C7A54" stroke-width="3"/>
+  <circle cx="800" cy="310" r="44" fill="none" stroke="#C5A37A" stroke-width="1.5"/>
+</svg>

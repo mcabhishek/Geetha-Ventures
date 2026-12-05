@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="bgLux" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F2EA"/>
+      <stop offset="100%" stop-color="#E4DCCE"/>
+    </linearGradient>
+    <linearGradient id="walnutLux" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5B3D2C"/>
+      <stop offset="100%" stop-color="#3B261A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bgLux)"/>
+  <!-- Architectural wall paneling -->
+  <rect x="120" y="90" width="680" height="580" fill="#EFE9DD" stroke="#D5CBB8" stroke-width="2"/>
+  <rect x="840" y="90" width="640" height="580" fill="#DCE4EA"/>
+  <!-- Mullioned glass windows -->
+  <g stroke="#1D1B18" stroke-width="8" fill="none">
+    <rect x="840" y="90" width="640" height="580"/>
+    <line x1="1053" y1="90" x2="1053" y2="670"/>
+    <line x1="1266" y1="90" x2="1266" y2="670"/>
+  </g>
+  <!-- Floor -->
+  <rect x="0" y="670" width="1600" height="330" fill="#C4AD8F"/>
+  <!-- Walnut Credenza & Art Niche -->
+  <rect x="180" y="160" width="540" height="340" fill="url(#walnutLux)"/>
+  <rect x="260" y="210" width="380" height="240" fill="#F4EFE6"/>
+  <circle cx="450" cy="330" r="78" fill="#9C7A54" opacity="0.22"/>
+  <path d="M350 385 Q450 245 550 385" fill="none" stroke="#5B3D2C" stroke-width="4"/>
+  <!-- Low Modular Sofa -->
+  <rect x="140" y="610" width="760" height="150" rx="20" fill="#F5F0E6" stroke="#D6CCBA" stroke-width="2"/>
+  <rect x="160" y="545" width="230" height="75" rx="14" fill="#EAE2D3"/>
+  <rect x="405" y="545" width="230" height="75" rx="14" fill="#EAE2D3"/>
+  <rect x="650" y="545" width="230" height="75" rx="14" fill="#EAE2D3"/>
+  <!-- Travertine Coffee Table -->
+  <rect x="330" y="790" width="420" height="65" rx="6" fill="#E3DACB" stroke="#BFA98E" stroke-width="2"/>
+  <!-- Bronze Sculptural Floor Lamp -->
+  <line x1="1040" y1="300" x2="1040" y2="750" stroke="#9C7A54" stroke-width="6"/>
+  <ellipse cx="1040" cy="755" rx="45" ry="12" fill="#2A2622"/>
+  <circle cx="1040" cy="285" r="36" fill="#FFF3D6" stroke="#9C7A54" stroke-width="4"/>
+</svg>

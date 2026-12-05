@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="skyBefore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D8DFE5"/>
+      <stop offset="100%" stop-color="#EEF1F3"/>
+    </linearGradient>
+    <linearGradient id="concreteWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A8A6A1"/>
+      <stop offset="55%" stop-color="#96948E"/>
+      <stop offset="100%" stop-color="#7F7D78"/>
+    </linearGradient>
+    <linearGradient id="concreteFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B8983"/>
+      <stop offset="100%" stop-color="#6E6C66"/>
+    </linearGradient>
+    <linearGradient id="ceilingRaw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#787670"/>
+      <stop offset="100%" stop-color="#9B9993"/>
+    </linearGradient>
+  </defs>
+  <!-- Back concrete wall -->
+  <rect x="260" y="130" width="1080" height="580" fill="url(#concreteWall)"/>
+  <!-- Formwork tie holes & subtle plaster seams -->
+  <g fill="#6E6C67" opacity="0.35">
+    <circle cx="420" cy="260" r="4"/><circle cx="720" cy="260" r="4"/><circle cx="1020" cy="260" r="4"/>
+    <circle cx="420" cy="480" r="4"/><circle cx="720" cy="480" r="4"/><circle cx="1020" cy="480" r="4"/>
+  </g>
+  <line x1="260" y1="360" x2="1340" y2="360" stroke="#7A7872" stroke-width="1.5" opacity="0.4"/>
+  <!-- Ceiling -->
+  <polygon points="0,0 1600,0 1340,130 260,130" fill="url(#ceilingRaw)"/>
+  <!-- Exposed conduit pipe on ceiling -->
+  <line x1="400" y1="65" x2="1200" y2="65" stroke="#5A5854" stroke-width="6"/>
+  <circle cx="800" cy="65" r="10" fill="#464440"/>
+  <!-- Floor -->
+  <polygon points="260,710 1340,710 1600,1000 0,1000" fill="url(#concreteFloor)"/>
+  <!-- Left Window Wall -->
+  <polygon points="0,0 260,130 260,710 0,1000" fill="#8E8C86"/>
+  <!-- Floor-to-ceiling raw window opening -->
+  <polygon points="45,90 235,165 235,680 45,860" fill="url(#skyBefore)"/>
+  <line x1="140" y1="127" x2="140" y2="770" stroke="#363532" stroke-width="6"/>
+  <polygon points="45,90 235,165 235,680 45,860" fill="none" stroke="#363532" stroke-width="8"/>
+  <!-- Right bare wall -->
+  <polygon points="1340,130 1600,0 1600,1000 1340,710" fill="#9A9791"/>
+  <!-- Unfinished electrical junction boxes -->
+  <rect x="765" y="390" width="70" height="45" fill="#5D5B57" stroke="#454340" stroke-width="2"/>
+  <rect x="480" y="610" width="32" height="22" fill="#5D5B57"/>
+  <rect x="1100" y="610" width="32" height="22" fill="#5D5B57"/>
+  <!-- Daylight floor reflection -->
+  <polygon points="235,680 680,710 520,1000 0,1000" fill="#FFFFFF" opacity="0.14"/>
+</svg>
